@@ -12,7 +12,7 @@ description: >-
 - `data/bio.json` + `data/enrichments.json` (candidate library) | `data/tracker.csv` (conversion tracker) | `data/source_cvs/` (Ingest Mode only)
 - `data/submissions/<company>_<role>_YYYYMMDD/`:
   - **Default (Stage 2):** `README.md`, `tailored_cv.md`, `resume_1page.md`, `cover_letter.md`, `outreach_kit.md`, `match_report.json`, `jd_source.md`
-  - **Conditional / On-Demand:** `session.json` *(if Gate 1 Q&A occurred)*, `tailored_cv.pdf`, `resume_1page.pdf` *(Stage 3 `submission-qa`)*, `compensation_benchmark.md`, `interview_war_room.md` *(Stage 4 `interview-prep`)*
+  - **Conditional / On-Demand:** `session.json` *(if Gate 1 Q&A occurred)*, `<First>_<Last>_<Position>_CV.pdf`, `<First>_<Last>_<Position>_Resume.pdf`, `<First>_<Last>_<Position>_Cover_Letter.pdf` *(Stage 3 `submission-qa` auto-named PDFs)*, `compensation_benchmark.md`, `interview_war_room.md` *(Stage 4 `interview-prep`)*
 - **Slug:** lowercase `[a-z0-9_]`, collapse/strip `_`, max 60 chars before `_YYYYMMDD`, truncate long roles to ~3 significant words; append `_v2`, `_v3` on same-day reruns (e.g. `stripe_product_manager_20260828_v2`).
 
 ## Canonical `README.md` Template (<35 lines)

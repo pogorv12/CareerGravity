@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -413,6 +414,111 @@ def verify_pdf(pdf_path: Path, expected_header: str) -> dict[str, Any]:
     }
 
 
+DOC_LABELS = {
+    "tailored_cv.md": ("CV", "CV"),
+    "resume_1page.md": ("Resume", "Resume"),
+    "cover_letter.md": ("Cover_Letter", "Cover Letter"),
+}
+
+STOP_WORDS = {"and", "of", "for", "the", "in", "at", "to", "a", "an"}
+
+
+def to_ascii_words(raw: str) -> list[str]:
+    norm = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode("ascii")
+    return re.findall(r"[A-Za-z0-9]+", norm)
+
+
+def format_token(word: str) -> str:
+    # Preserve existing uppercase acronyms/mixed-case (e.g. E2E, IT, AI, BI, IoT, ENM)
+    if any(c.isupper() for c in word):
+        return word
+    return word.capitalize()
+
+
+def sanitize_name_slug(name: str) -> str:
+    words = [format_token(w) for w in to_ascii_words(name)]
+    return "_".join(words[:4])
+
+
+def sanitize_position_slug(job_title: str, max_chars: int = 45) -> str:
+    # Strip parenthetical qualifiers and trailing regional/contract suffixes after " - "
+    cleaned = re.sub(r"\([^)]*\)", " ", job_title)
+    cleaned = re.split(r"\s+[-–—]\s+", cleaned, maxsplit=1)[0]
+    raw_words = [w for w in to_ascii_words(cleaned) if w.lower() not in STOP_WORDS]
+    chosen: list[str] = []
+    total = 0
+    for w in raw_words:
+        tok = format_token(w)
+        added = len(tok) + (1 if chosen else 0)
+        if chosen and len(chosen) >= 2 and total + added > max_chars:
+            break
+        chosen.append(tok)
+        total += added
+    return "_".join(chosen)
+
+
+def detect_candidate_and_role(md_path: Path) -> tuple[str, str]:
+    folder = md_path.parent
+    candidate_name = ""
+    job_title = ""
+
+    # 1. Try H1 heading from current file or sibling CV/resume Markdown
+    for cand in (md_path, folder / "tailored_cv.md", folder / "resume_1page.md"):
+        if cand.exists():
+            text = cand.read_text(encoding="utf-8", errors="ignore")
+            m = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
+            if m:
+                candidate_name = re.sub(r"[*_`]", "", m.group(1)).strip()
+                break
+
+    # 2. Try match_report.json / session.json for job_title
+    mr = folder / "match_report.json"
+    if mr.exists():
+        try:
+            job_title = str(json.loads(mr.read_text(encoding="utf-8")).get("job_title") or "").strip()
+        except json.JSONDecodeError:
+            pass
+    if not job_title:
+        sess = folder / "session.json"
+        if sess.exists():
+            try:
+                job_title = str(json.loads(sess.read_text(encoding="utf-8")).get("role") or "").strip()
+            except json.JSONDecodeError:
+                pass
+
+    # 3. Fallback candidate name from bio.json if still missing (e.g. standalone cover_letter.md)
+    if not candidate_name:
+        root = Path(__file__).resolve().parents[4]
+        is_example = "data_example" in folder.parts
+        bio_path = root / ("data_example" if is_example else "data") / "bio.json"
+        if bio_path.exists():
+            try:
+                candidate_name = str(json.loads(bio_path.read_text(encoding="utf-8")).get("name") or "").strip()
+            except json.JSONDecodeError:
+                pass
+
+    return candidate_name, job_title
+
+
+def build_output_path_and_title(md_path: Path, explicit_out: Path | None, simple_names: bool) -> tuple[Path, str]:
+    doc_slug, doc_human = DOC_LABELS.get(md_path.name.lower(), (md_path.stem, md_path.stem))
+    candidate_name, job_title = detect_candidate_and_role(md_path)
+
+    # Clean PDF document metadata title (never expose internal filename like "tailored_cv")
+    title_parts = [p for p in (candidate_name, re.sub(r"\([^)]*\)", "", job_title).strip()) if p]
+    pdf_title = f"{' - '.join(title_parts)} ({doc_human})" if title_parts else doc_human
+
+    if explicit_out:
+        return explicit_out, pdf_title
+    if simple_names or not candidate_name:
+        return md_path.with_suffix(".pdf"), pdf_title
+
+    name_slug = sanitize_name_slug(candidate_name)
+    pos_slug = sanitize_position_slug(job_title) if job_title else ""
+    stem_parts = [p for p in (name_slug, pos_slug, doc_slug) if p]
+    return md_path.parent / f"{'_'.join(stem_parts)}.pdf", pdf_title
+
+
 def infer_max_pages(md_path: Path, explicit: int | None) -> int:
     if explicit is not None:
         return explicit
@@ -425,6 +531,7 @@ def infer_max_pages(md_path: Path, explicit: int | None) -> int:
 def export_one(
     md_path: Path,
     out_path: Path,
+    pdf_title: str,
     engine: tuple[str, str],
     paper: str,
     max_pages: int,
@@ -437,9 +544,9 @@ def export_one(
     warnings: list[str] = []
 
     with tempfile.TemporaryDirectory() as tmpdir:
-        tmp_html = Path(tmpdir) / f"{md_path.stem}.html"
+        tmp_html = Path(tmpdir) / f"{out_path.stem}.html"
         for preset in DENSITY_PRESETS:
-            html_str, warnings, first_h1 = markdown_to_html(md_text, md_path.stem, preset, paper_css)
+            html_str, warnings, first_h1 = markdown_to_html(md_text, pdf_title, preset, paper_css)
             if "<table" in html_str.lower():
                 raise RuntimeError("ATS safety violation: <table> tag found in generated HTML")
             tmp_html.write_text(html_str, encoding="utf-8")
@@ -456,6 +563,7 @@ def export_one(
     return {
         "source": str(md_path),
         "output": str(out_path),
+        "pdf_title": pdf_title,
         "engine": engine[0],
         "paper": paper_css,
         "preset": last_preset,
@@ -466,39 +574,45 @@ def export_one(
     }
 
 
-def resolve_targets(target: Path, explicit_out: Path | None) -> list[tuple[Path, Path]]:
+def resolve_targets(target: Path, explicit_out: Path | None, simple_names: bool) -> list[tuple[Path, Path, str]]:
     if target.is_dir():
-        pairs: list[tuple[Path, Path]] = []
-        for fname in ("resume_1page.md", "tailored_cv.md"):
+        triples: list[tuple[Path, Path, str]] = []
+        for fname in ("resume_1page.md", "tailored_cv.md", "cover_letter.md"):
             src = target / fname
             if src.exists():
-                pairs.append((src, src.with_suffix(".pdf")))
-        if not pairs:
-            raise FileNotFoundError(f"No resume_1page.md or tailored_cv.md found in {target}")
-        return pairs
+                out, pdf_title = build_output_path_and_title(src, None, simple_names)
+                triples.append((src, out, pdf_title))
+        if not triples:
+            raise FileNotFoundError(f"No resume_1page.md, tailored_cv.md, or cover_letter.md found in {target}")
+        return triples
     if not target.exists():
         raise FileNotFoundError(f"Missing source file: {target}")
-    out = explicit_out if explicit_out else target.with_suffix(".pdf")
-    return [(target, out)]
+    out, pdf_title = build_output_path_and_title(target, explicit_out, simple_names)
+    return [(target, out, pdf_title)]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="CareerGravity ATS-safe PDF Exporter (zero-dependency)")
-    parser.add_argument("target", help="Markdown file or submission directory containing resume_1page.md / tailored_cv.md")
+    parser.add_argument("target", help="Markdown file or submission directory containing CV/resume/cover letter")
     parser.add_argument("--out", default=None, help="Output PDF path (single-file mode only)")
     parser.add_argument("--paper", choices=["a4", "letter"], default="a4", help="Page size (default: a4)")
     parser.add_argument("--max-pages", type=int, default=None, help="Override max page budget")
+    parser.add_argument("--simple-names", action="store_true", help="Use legacy stem filenames (tailored_cv.pdf) instead of Name_Position_Type.pdf")
     parser.add_argument("--keep-html", action="store_true", help="Save intermediate HTML alongside PDF")
     args = parser.parse_args()
 
     engine = detect_engine()
-    targets = resolve_targets(Path(args.target).resolve(), Path(args.out).resolve() if args.out else None)
+    targets = resolve_targets(
+        Path(args.target).resolve(),
+        Path(args.out).resolve() if args.out else None,
+        args.simple_names,
+    )
     results: list[dict[str, Any]] = []
     all_ok = True
 
-    for src, dst in targets:
+    for src, dst, pdf_title in targets:
         budget = infer_max_pages(src, args.max_pages)
-        res = export_one(src, dst, engine, args.paper, budget, args.keep_html)
+        res = export_one(src, dst, pdf_title, engine, args.paper, budget, args.keep_html)
         results.append(res)
         if not res["passed"]:
             all_ok = False

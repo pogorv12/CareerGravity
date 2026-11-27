@@ -45,16 +45,16 @@ For ANY error from Step 1 or Step 2, patch the affected `.md` file(s) directly v
 ## Step 4 — ATS-Safe Local PDF Export (`export_pdf.py`)
 Run via `run_command` (zero external APIs; macOS headless Chrome primary, `weasyprint`/`pandoc` fallback; macOS `PDFKit` verification):
 ```bash
-# Export both resume_1page.pdf (exact 1p) and tailored_cv.pdf (<=2p):
+# Export CV (<=2p), Resume (exact 1p), and Cover Letter (exact 1p) in one command:
 python3 .agents/skills/submission_qa/scripts/export_pdf.py <submission_folder>
 
 # Single file or US Letter:
-python3 .agents/skills/submission_qa/scripts/export_pdf.py <submission_folder>/cover_letter.md
-python3 .agents/skills/submission_qa/scripts/export_pdf.py <submission_folder> --paper letter
+python3 .agents/skills/submission_qa/scripts/export_pdf.py <submission_folder>/tailored_cv.md --paper letter
 ```
-- **Enforced ATS Invariants:** Single-column linear HTML5/CSS3 (zero tables/columns/icons), selectable system sans-serif font, `break-after: avoid` on headings, adaptive density presets (`standard` → `compact` → `tight`, floor `8.8pt` / `9.5mm`).
-- **Hard Overflow Gate:** If `tight` still exceeds `max_pages` (`resume_1page` = 1p, `tailored_cv` ≤ 2p, `cover_letter` = 1p), trim copy in the source `.md` (never shrink fonts below floor) and re-run both scripts.
-- **Selectable Text Gate:** Confirms `PDFKit` extracted text ≥150 chars AND candidate `# Name` matches verbatim.
+- **Recruiter-Ready Filenames & Clean Metadata (Automatic):** Keeps internal `.md` source names fixed while exporting upload-ready ASCII PDFs named `<First>_<Last>_<Position>_CV.pdf`, `<First>_<Last>_<Position>_Resume.pdf`, and `<First>_<Last>_<Position>_Cover_Letter.pdf` (auto-derived from `# Name` + `match_report.json` `job_title`, dropping words like `tailored` / `1page` and setting clean PDF `<title>` metadata).
+- **Enforced ATS Invariants:** Single-column linear HTML5/CSS3 (zero tables/columns/icons), selectable system sans-serif font, `break-after: avoid` on headings, adaptive density presets (`standard` -> `compact` -> `tight`, floor `8.8pt` / `9.5mm`).
+- **Hard Overflow Gate:** If `tight` still exceeds `max_pages` (`Resume` = 1p, `CV` <= 2p, `Cover Letter` = 1p), trim copy in the source `.md` (never shrink fonts below floor) and re-run both scripts.
+- **Selectable Text Gate:** Confirms `PDFKit` extracted text >=150 chars AND candidate `# Name` matches verbatim.
 
 ---
 

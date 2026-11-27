@@ -94,8 +94,9 @@ data/
         ├── match_report.json         ← Compact skeptical match report & screen risks (≤5 KB)
         ├── jd_source.md              ← Raw job description text
         ├── session.json              ← Recorded Gate 1 Q&A answers (when applicable)
-        ├── tailored_cv.pdf           ← Stage 3 ATS-safe PDF (≤2 pages, via submission_qa)
-        ├── resume_1page.pdf          ← Stage 3 ATS-safe PDF (exact 1 page, via submission_qa)
+        ├── <Name>_<Position>_CV.pdf           ← Stage 3 upload-ready ATS PDF (≤2 pages, via submission_qa)
+        ├── <Name>_<Position>_Resume.pdf       ← Stage 3 upload-ready ATS PDF (exact 1 page, via submission_qa)
+        ├── <Name>_<Position>_Cover_Letter.pdf ← Stage 3 upload-ready ATS PDF (exact 1 page, via submission_qa)
         ├── compensation_benchmark.md ← Stage 4 on-demand live-sourced salary & OTE brief
         └── interview_war_room.md     ← Stage 4 on-demand STAR prep, 60s pitch & HM questions
 ```
