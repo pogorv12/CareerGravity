@@ -19,7 +19,7 @@ MONTHS = {
     "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
 }
 
-# Clichés & defensive patterns banned globally in CV / resume / cover letter / outreach
+# Clichés, AI-tell words & defensive patterns banned globally in candidate-facing docs
 BANNED_CLICHES = [
     r"\bi am writing to express\b",
     r"\bi am excited to apply\b",
@@ -39,6 +39,46 @@ BANNED_CLICHES = [
     r"\balthough i have not used\b",
     r"\brather than waste management\b",
     r"\brather than municipal waste\b",
+    # Classic LLM vocabulary tells
+    r"\bdelv(e|es|ed|ing)\b",
+    r"\btapestry\b",
+    r"\btestament\b",
+    r"\bseamless(ly)?\b",
+    r"\bholistic\b",
+    r"\bpivotal\b",
+    r"\bparamount\b",
+    r"\btransformative\b",
+    r"\bsynergy\b",
+    r"\belevat(e|es|ed|ing)\b",
+    r"\brigor\b",
+    r"\buniting\b",
+    r"\bfoster(s|ed|ing)?\b",
+    r"\bspearhead(s|ed|ing)?\b",
+    r"\bleverag(e|es|ed|ing)\b",
+    r"\bactionable\b",
+    r"\blandscape\b",
+    r"\brobust\b",
+    r"\bnavigat(e|es|ed|ing)\b",
+    r"\bimperative\b",
+    r"\bbridging\b",
+    r"\brule-governed\b",
+    r"\bcutting-edge\b",
+    r"\bbest-in-class\b",
+    r"\bgame-chang(er|ing)\b",
+]
+
+# LLM punctuation tells forbidden in candidate-facing docs (use plain ASCII '-', "'", '"', '|', and short sentences)
+FORBIDDEN_PUNCTUATION = [
+    ("\u2014", "em-dash '—' (use regular '-' or commas/periods)"),
+    ("\u2013", "en-dash '–' (use regular '-')"),
+    (";", "semicolon ';' (split into two short sentences or use commas)"),
+    ("\u2018", "curly single quote '‘' (use straight ASCII \"'\")"),
+    ("\u2019", "curly apostrophe '’' (use straight ASCII \"'\")"),
+    ("\u201c", "curly double quote '“' (use straight ASCII '\"')"),
+    ("\u201d", "curly double quote '”' (use straight ASCII '\"')"),
+    ("\u2212", "Unicode minus '−' (use regular '-')"),
+    ("\u2026", "Unicode ellipsis '…' (avoid or use plain text)"),
+    ("\u00b7", "Unicode middle dot '·' (use plain '|' separator)"),
 ]
 
 # High-risk buzzwords / frameworks / tools / metrics that commonly bleed from JDs.
@@ -162,7 +202,7 @@ def check_reverse_chronology(text: str) -> list[str]:
         return issues
     section = exp_match.group(1)
     date_lines = re.findall(
-        r"^\*([A-Za-z0-9\s\-–—]+?)(?:\s*·|\*)",
+        r"^\*([A-Za-z0-9\s\-–—]+?)(?:\s*[·|]|\*)",
         section,
         re.MULTILINE,
     )
@@ -255,11 +295,16 @@ def audit_folder(folder: Path, bio_path: Path, enr_path: Path | None) -> dict[st
         elif wc < min_w:
             warnings.append(f"{fname}: {wc} words is below target ({min_w}w min)")
 
-        # Cliché / weak framing scan
+        # Cliché / weak framing / LLM word tell scan
         for pat in BANNED_CLICHES:
             m = re.search(pat, text, re.IGNORECASE)
             if m:
-                errors.append(f"{fname}: banned cliché/weak phrasing detected: '{m.group(0)}'")
+                errors.append(f"{fname}: banned cliché/AI-tell phrasing detected: '{m.group(0)}'")
+
+        # LLM punctuation tell scan (no em/en-dash, no semicolons, plain ASCII quotes/separators)
+        for ch, desc in FORBIDDEN_PUNCTUATION:
+            if ch in text:
+                errors.append(f"{fname}: forbidden punctuation {desc}")
 
         # Backtick skill pills & Markdown table checks on CVs/letter
         if fname in {"tailored_cv.md", "resume_1page.md", "cover_letter.md"}:
