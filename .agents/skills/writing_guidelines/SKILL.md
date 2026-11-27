@@ -1,151 +1,85 @@
 ---
 name: writing-guidelines
 description: >-
-  Style, tone, structure, and ATS-optimisation rules for generating tailored
-  CVs, one-page résumés, and cover letters. Use when the Writer agent produces documents.
+  High-converting, 100% grounded Stage 2 writing specs for tailored_cv.md
+  (<=2p, 750-900w), resume_1page.md (<=500w, 1p), cover_letter.md (220-300w),
+  and outreach_kit.md (~350-450w). Audited afterwards by submission-qa.
 ---
 
-# Writing Guidelines Skill
+# Writing Guidelines Skill (Stage 2)
 
-## General Principles
-- **Zero Fabrication Principle (Strict Grounding)** — NEVER invent or fabricate ANY experience, technologies, tools, platforms, programming languages, responsibilities, formal frameworks/standards (ITIL, ISO, TOGAF, etc.), or metrics to match a JD. If an item is not explicitly recorded in `data/bio.json` or verified in Q&A enrichments, do NOT mention or claim it in any generated document.
-- **Domain Integrity & Background Boundaries** — Do NOT mix up or conflate distinct technical or industry domains (e.g. IT/Enterprise IT vs Telecommunications, Data Engineering vs Data Analytics, Infrastructure vs Software Engineering). Accurately reflect the true environment in which the candidate worked.
-- **No Unverified Tool/Framework Claims** — Never claim or imply practical experience, compliance, implementation, or certification with unverified technologies or industry standards (e.g. Jira Service Management, ServiceNow, ITIL, TOGAF, ISO 20000/27001/9001, COBIT, eTOM, PMP, Prince2, SAFe) unless they are explicitly present in `data/bio.json`.
-- **Ask Before Bridging Gaps** — If a JD requires a critical technology or qualification not present in the candidate library, the pipeline must interview the user during Gap Q&A to ask how the candidate wants to address that gap.
-- **Specificity over vagueness** — "Reduced API latency by 40%" beats "Improved performance".
-- **Action verbs** — Start every bullet with a strong past-tense verb: Led, Built, Designed, Reduced, Launched, Mentored, Automated…
-- **Quantify only with verified numbers** — Never invent percentages, team sizes, or dollar amounts not in the candidate profile.
-- **Mirror the JD language truthfully** — use relevant phrasing from `JDData.keywords` ONLY where it honestly reflects the candidate's verified work.
-- **No first-person pronouns** — Never "I" or "my" in CVs/résumés; write in third-person implied (e.g. "Designed…" not "I designed…").
-- **ATS-safe formatting** — no tables, columns, or graphics in the Markdown that would break text extraction.
-- **Personal profile & Regional contact routing** — Read `data/bio.json` for personal contact information and apply the defined regional contact routing rules (`contact_routing_rules`, `work_authorization`) in respect of the job location.
-- **Consult relevant source CVs (on gaps)** — If `data/bio.json` has gaps against the JD, check `data/source_cvs/` for role-aligned CVs (e.g., Data Analyst, Solutions Manager, etc.) to borrow tailored framing, strong phrasing, and relevant emphasis to help address those gaps based strictly on real work.
+Produce **high-converting, human-sounding, 100% grounded lead-generation documents** — never ATS keyword dumps or robotic AI templates. Every file written here is independently audited by `submission-qa` (`audit_submission.py` + fresh-context `flash` grounding verifier).
 
----
+## 1. Grounding, Domain Integrity & Contact Routing
+- **Zero Fabrication:** Ground every tool, platform, framework/standard, certification, scope claim, and numeric metric strictly in `data/bio.json` or JD-matched `data/enrichments.json` `answer` text (`tags[]` are retrieval keys only). **Honor all `experience[].enrichment_notes` guardrails** (e.g., never fabricate unmeasured latency/uptime, large user/SKU counts, `CAPEX/OPEX`, `multi-terabyte`, `ITIL`, `GDPR`, `OLA`, `Kanban`, `RACI`, `S&OP`, `Power Query`, or cross-attribute tools to the wrong client/role).
+- **Domain Integrity:** Keep Telecom NPO/RAN, Enterprise IT/GBS, Data Analytics/BI, and Solo Startup Engineering distinct — never disguise or inflate one as another.
+- **Positioning & Routing:** Anchor tone and lead framing in the matched `role_archetype` (`headline_template`, `lead_recent_roles`, `top_skills`, `signature_metrics`) and `MatchReport.positioning_angle`. Pull phone, location, and work authorization strictly from `contact_routing_rules` and `work_authorization` for the target geography.
 
-## Grounding & Experience Translation (Authenticity vs Framing)
-
-- **Strict Grounding (What NOT to do):**
-  - **Zero Fabrication:** Never fabricate unverified claims, technologies, tools, platforms, projects, or metrics just to fit the JD's requirements.
-  - Never blur distinct domains (e.g. passing off Telecom operations as IT service desk/enterprise IT without honest framing).
-  - Never claim knowledge or usage of unverified tools, software platforms, or formal standards and frameworks (Jira Service Management, ServiceNow, ITIL, ISO, TOGAF, COBIT, etc.) unless verified in the profile.
-  - If a skill or experience is absent from the candidate library and source CVs, do not pretend the candidate has done it.
-
-- **Experience Translation & Framing (What TO do):**
-  - **Bridge to JD Competencies:** Deconstruct the core challenges, business problems, and technical competencies the JD requires (e.g. service reliability, incident resolution, SLA management, workflow automation, large-scale systems).
-  - **Demonstrate Transferability:** Articulate how the candidate's *existing, verified* projects and achievements prove capability in those core competencies.
-  - **Highlight Parallels & Equivalents:** Connect proven experience in adjacent tools or methodologies to the target stack (e.g., show how high-availability telecom operations translate to mission-critical IT service delivery without falsely claiming unverified tools or certifications).
-  - **Contextualize Real Impact:** Rephrase existing bullet points to accentuate the aspects of real work that matter most to the target hiring manager without distorting the truth or adding fictitious technologies.
-  - **Address Gaps Honestly:** In cover letters and summaries, frame real experience as a solid foundation that enables rapid adaptation and domain mastery.
+## 2. Voice, Cliché Ban & ATS Hygiene
+- **Peer-Level Human Voice:** Concrete operational nouns and verified business outcomes over corporate fluff. Past-tense action verbs (*Led, Built, Automated, Reduced, Delivered*; present tense only for active work); zero first-person pronouns (`I`/`me`/`my`) in CVs/résumés.
+- **Global Ban List (Zero Tolerance — enforced by `audit_submission.py`):**
+  - *Openers:* NEVER start summaries/letters with *"Results-driven"*, *"Accomplished"*, *"Strategic"*, *"Dynamic"*, *"Seasoned"*, *"Detail-oriented"*, *"Passionate professional"*, *"Proven track record"*, *"I am writing to express..."*, *"I am excited to apply..."*, or *"Please accept my application..."*.
+  - *Filler:* NEVER use *"hit the ground running"*, *"dynamic/fast-paced environment"*, *"team player"*, *"synergy"*, or *"wear many hats"*.
+  - *Defensive / self-undermining phrasing:* NEVER write *"from zero prior experience"*, *"learned from scratch"*, *"while I lack..."*, *"despite not having..."*, *"although I have not used..."*, or *"...rather than [target domain]..."*. Affirm transferable strengths positively.
+- **ATS-Clean Single-Column Markdown:** ZERO Markdown tables, multi-column layouts, emojis, embedded graphics, or **inline backtick skill pills** (`` `Python` `SQL` ``). Always format skills as categorized plain-text lines (`**Category:** Skill 1, Skill 2, Skill 3`).
 
 ---
 
-## Tailored CV (`tailored_cv.md`)
-
-### Structure (in order)
-1. **Header** — Name, email, phone, LinkedIn, GitHub, location
-2. **Professional Summary** — 3–4 sentences tailored to the specific role; include 2–3 keywords from JD
-3. **Key Skills** — Flat list of technical skills, tools, languages; ordered by relevance to JD
-4. **Work Experience** — Reverse chronological; for each role:
-   - Company | Title | Dates | Location
-   - 3–6 bullet points; reorder/rephrase to emphasise JD-relevant achievements
-5. **Education** — Reverse chronological
-6. **Certifications** — (if any)
-7. **Projects** — (if relevant to role)
-8. **Languages** — (if relevant)
-
-### Length
-- No hard limit; include all relevant experience.
-- Remove or condense roles older than 10 years unless highly relevant.
+## 3. Tailored CV (`tailored_cv.md` — ≤2 Pages, 750–900 Words)
+- **Above-the-Fold (Top 30% of Page 1 — built for 6-second scan):**
+  1. `# Full Name` → `**Target Role Headline**` (truthfully matching archetype & JD) → single contact line (`Email · Phone · [LinkedIn](url) · Location · Work Authorization`).
+  2. `## Summary`: 2–3 crisp sentences (**≤60 words**) connecting verified scope to the JD's core mandate.
+  3. `## Selected Impact Highlights`: 3–4 quantified, verified bullets tailored to the JD's top priorities (`- **Label:** Verified action + scope + tool → quantified outcome.`).
+- **`## Core Skills`:** 3–5 categorized plain-text lines ordered by JD priority (verified skills only).
+- **`## Professional Experience` (STRICT Reverse-Chronological Order — ALWAYS):**
+  - Newest → oldest (`present` first). Format: `### Role Title — Company Name` + `*MMM YYYY – MMM YYYY · Location*`.
+  - **Bullet Formula:** **Action + Scope + Verified Tool + Business Outcome** (omit tool if leadership/governance is tool-agnostic; never invent one). 3–5 bullets for primary/recent roles, 2–3 for secondary roles.
+  - **Condense roles >10–12 years old** into a crisp 2–3 line `## Earlier Career Highlights` section (`- **Title — Company** *(YYYY–YYYY)*: 1-line verified scope & metric.`).
+- **Bottom Sections (Concise):** `## Education`, `## Certifications` *(verified only)*, `## Selected Projects` *(optional, only if closing a recency/JD gap)*, `## Languages` (single plain-text line).
 
 ---
 
-## One-Page Résumé (`resume_1page.md`)
-
-### Rules
-- Strict one-page equivalent — aim for ≤600 words.
-- Keep only the **top 3 most relevant roles**.
-- Summary → 2 sentences maximum.
-- Skills → top 8 most relevant only.
-- Education → degree name and institution only.
-- Drop certifications and projects unless they directly address a JD gap.
+## 4. One-Page Executive Résumé (`resume_1page.md` — ≤500 Words, Exact 1 Page)
+- **Hard Cap:** **≤500 words**, verified 1-page printable layout (checked by `export_pdf.py`).
+- **Strict Reverse-Chronological Order — ALWAYS** (never put older roles above `present`).
+- **Sections:** Header + Headline + Contact → `## Summary` (1–2 sentences, **≤40 words**) → `## Core Skills` (2–3 tight categorized plain-text lines, 8–12 verified skills) → `## Experience` (most recent 3–4 roles, 2–3 tight Action+Scope+Tool+Outcome bullets each + optional 1–2 line `## Earlier Career Highlights`) → `## Education & Languages` (compact, no dates required; drop certs/projects unless closing a critical gap within ≤500w).
 
 ---
 
-## Cover Letter (`cover_letter.md`)
-
-### Core Objective
-A compelling narrative that explicitly bridges the candidate's past experience with the target job description by linking **Qualifications**, **Tools**, and **Metrics** to the JD's core requirements.
-
-### Qualification-Tool-Metric (QTM) Alignment Principle
-Every cover letter MUST explicitly articulate the direct relation between the candidate's previous experience and the JD requirements across three key dimensions:
-1. **Qualifications & Competencies:** Map verified domain expertise, responsibilities, and leadership experience directly to the required qualifications and core duties in the JD.
-2. **Tools & Technologies:** Explicitly mention specific tools, platforms, languages, and technical stacks used in prior roles and correlate them directly to the tech stack required in the JD (highlighting direct matches and transferable equivalents).
-3. **Metrics & Measurable Impact:** Ground the tool and qualification alignments with concrete, quantified outcomes (e.g., % efficiency gain, scale handled, latency reductions, cost/time saved, revenue/data accuracy) achieved in past experience to demonstrate proven execution capability.
-
-### Structure
-```
-[Date]
-
-[Hiring Manager name — or "Hiring Team" if unknown]
-[Company name]
-
-Dear [name / Hiring Team],
-
-PARAGRAPH 1 — Hook & Intent (2–3 sentences)
-  - State the role you're applying for.
-  - Lead with your most compelling strength/qualification for THIS role.
-  - Show genuine enthusiasm for the company/product.
-
-PARAGRAPH 2 — Proof of Fit & QTM Alignment (4–6 sentences)
-  - Pick the 2–3 strongest matches from MatchReport.strong_points.
-  - Explicitly relate prior qualifications and verified responsibilities to the JD's primary requirements.
-  - Name the specific tools/technologies used in past experience that match or transfer to the JD's required tech stack.
-  - Connect tools and qualifications to tangible, quantified metrics (e.g. "leveraged [Tool X] to achieve [Metric Y], directly aligning with your need for [JD Requirement Z]").
-
-PARAGRAPH 3 — Addressing Gaps & Transferable Value (optional / conditional, 2–3 sentences)
-  - If match_score < 70 or when bridging adjacent technologies, explain how proven qualifications and tool mastery enable rapid adaptation, supported by past metrics.
-
-PARAGRAPH 4 — Call to Action (2 sentences)
-  - Express enthusiasm for next steps.
-  - Thank the reader.
-
-Sincerely,
-[Name]
-[Email] | [Phone] | [LinkedIn]
-```
-
-### Tone
-- Confident, professional, warm — never desperate.
-- Match the company's culture tone (infer from `JDData.culture_notes`):
-  - Startup → more casual, energetic.
-  - Enterprise → more formal, structured.
-  - Creative agency → personality-driven.
-
-### Length
-- 250–400 words. Never exceed one A4 page.
+## 5. Cover Letter (`cover_letter.md` — 220–300 Words)
+Executive-memo feel, easily ≤1 page; match tone subtly to `JDData.culture_notes` (Startup: direct / Enterprise: composed / Agency: sharp).
+1. **Business Pain-Point Hook (2 sentences):** Name a concrete operational priority from the JD and anchor immediately to your sharpest verified proof/metric.
+2. **3-Bullet Priority → Proof Matrix (QTM):** `- **[JD Priority]:** Verified qualification/action + verified tool/method delivering [verified metric/outcome].` (Never invent tools to force QTM.)
+3. **Positive Bridge & Culture Fit (2 sentences):** Affirm transferable strengths and domain adaptability without apologizing or naming what you lack.
+4. **Low-Friction CTA (1–2 sentences):** Local readiness / work authorization + invite for a short intro call. Sign off cleanly (`Best regards,`, `Name`, `Email · Phone · LinkedIn`).
 
 ---
 
-## Markdown Formatting Conventions
+## 6. Outbound & ATS Kit (`outreach_kit.md` — ~350–450 Words)
+Enforce identical Zero Fabrication, Domain Integrity, and cliché-ban rules:
+1. **Direct Recruiter Email:** Personalize from `JDData.recruiter_contact` if present (else `[Recruiter Name]`). Include:
+   - `**Subject:** {Job Title} — {Full Name} ({1 sharpest verified proof})`
+   - **≤90-word body** (role fit, local/work-auth readiness, 15-min call invite) + **2 verified metric proof bullets**.
+2. **LinkedIn Connection Note (≤280 chars):** Human, role-specific, non-salesy; include exact verified count `*(N / 280 chars)*` below.
+3. **Hiring Manager Direct Message (≤110 words):** **1 core JD business priority** + **1 verified outcome/metric** + low-pressure reply prompt.
+4. **ATS Portal Knockout Answers (4 crisp lines):**
+   - **Work Authorization:** Exact `data/bio.json` regional status.
+   - **Notice / Availability:** Verified timeline or `[Insert notice period / start date]`.
+   - **Salary Range Anchor:** Verified JD/benchmark band, or concise value-anchored framing (*"Seeking a market-aligned package reflecting scope, variable pay, and benefits; happy to align during the intro screen."*).
+   - **Primary Gap Bridge:** 1–2 affirmative, non-apologetic sentences framing the top gap mitigation via verified strengths.
+5. **7-Day Follow-Up Nudge (≤50 words):** Crisp, polite bump referencing role + 1 concrete value tie-in.
 
+---
+
+## 7. Quick Blueprint & Mandatory QA Handoff
 ```markdown
-# Name
-**Email** · **Phone** · [LinkedIn](url) · [GitHub](url) · Location
+<!-- CV / Résumé Header & Skills Pattern -->
+# Full Name
+**Target Role Headline**
+email@example.com · +36 20 123 4567 · [LinkedIn](url) · City, Country · EU Work Authorization
 
----
-
-## Professional Summary
-...
-
-## Key Skills
-`Python` `FastAPI` `PostgreSQL` `Docker` `Kubernetes` `AWS`
-
-## Work Experience
-
-### Senior Software Engineer — ACME Corp
-*Jan 2022 – Present · Remote*
-
-- Led migration of monolith to microservices, reducing deploy time by 60%.
-- Mentored 4 junior engineers through weekly 1-on-1 code reviews.
+## Core Skills
+**Domain & Delivery:** Verified Skill 1, Verified Skill 2, Verified Skill 3
+**Data & Automation:** Verified Tool 1, Verified Tool 2, Verified Tool 3
 ```
+**Handoff:** After packaging, **always run `submission-qa`** (deterministic `audit_submission.py` + fresh-context `flash` grounding verifier + `export_pdf.py`) before submitting.

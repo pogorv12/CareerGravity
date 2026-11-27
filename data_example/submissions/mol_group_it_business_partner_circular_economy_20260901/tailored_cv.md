@@ -1,106 +1,59 @@
 # Victor Pogorelov
+**Service Delivery & IT Business Partner | Telecom & Cloud Operations Governance, KPI Reporting & Vendor Alignment**
+[victor.pogorelov@example.com](mailto:victor.pogorelov@example.com) · [+36 20 123 4567](tel:+36201234567) · [linkedin.com/in/example-profile](https://www.linkedin.com/in/example-profile/) · Budapest, Hungary · Eligible to work in Hungary / EU
 
-**Email:** [victor.pogorelov@example.com](mailto:victor.pogorelov@example.com) · **Phone:** [+36 20 123 4567](tel:+36201234567) · **LinkedIn:** [linkedin.com/in/example-profile](https://www.linkedin.com/in/example-profile/) · **Location:** Budapest, Hungary  
-**Work Authorization:** Eligible to work in Hungary / European Union (No sponsorship required)
+## Summary
+Technology delivery leader and solution architect bridging commercial business requirements with technical execution across Nokia, Ericsson, and active cloud software engineering. Pairs enterprise contract governance ($15M+ closed), Lean Six Sigma process discipline, and Jira delivery workflows with hands-on KPI analytics, SQL/Python automation, and GCP systems delivery in Budapest.
 
----
+## Selected Impact Highlights
+- **Commercial & Vendor Governance:** Closed $15M+ in enterprise telecommunications services contracts at Nokia, aligning operator priorities with pricing, cost modeling, and delivery commitments.
+- **Analytics-Driven Churn Reduction:** Architected a Nokia Traffica CEM and geo-analytical platform that cut enterprise customer churn by 15% and scaled across Russia, Ukraine, and Belarus.
+- **High-Stakes Delivery Execution:** Designed and packaged the FIFA 2018 World Cup SpecOps performance management solution within operator budget constraints and delivered 3,000+ base stations across 8 regions on schedule.
+- **Active Cloud & Telemetry Delivery:** Built custom cloud KPI monitoring dashboards (UAVLAS) and launched a live GCP/Firebase full-stack retail ETL platform (checkprice.app) plus multi-agent AI governance systems.
 
-## Professional Summary
-
-Strategic, results-oriented IT Business Partner and Solutions Leader with 15+ years of experience bridging business strategy and technical execution across large-scale enterprise services, digital transformation initiatives, and mission-critical systems. Proven track record in demand management, business process landscaping, and aligning cross-functional business stakeholders with IT delivery teams to maximize operational efficiency and ROI. Skilled in translating complex business requirements into robust IT roadmaps, CAPEX/OPEX business cases, and automated workflows, supported by deep expertise in data analytics (Power BI, BigQuery, SQL) and Lean Six Sigma methodology.
-
----
-
-## Key Skills & Competencies
-
-`IT Business Partnering` `Business-IT Strategy & Roadmapping` `Digital Transformation` `Business Process Modeling & Landscaping` `Demand Management & Prioritization` `CAPEX / OPEX Planning & Budgeting` `Stakeholder & Executive Relationship Management` `Data Analytics & Data-to-Systems Mapping` `IT Service Reviews & Quality Assurance` `Vendor & Contractor Governance` `Lean Six Sigma (Purple Belt)` `Risk & Issue Remediation` `Power BI` `Tableau` `SQL` `BigQuery` `Python` `Jira` `SAP (Reporting)`
-
----
+## Core Skills
+**Business Alignment & Governance:** Services Delivery, Technical Solution Architecture, Stakeholder Negotiation, Budgeting & Cost Estimation, Cost Calculation Modeling, Presales & Bid Management, Client Relationship Management
+**Process & Operations:** Lean Six Sigma (Purple Belt), Jira Workflow Optimization, KPI Definition & Analysis, Root Cause Analysis, SAP (User / Cost Reporting)
+**Data, BI & Cloud:** Power BI, Tableau, QlikView, SQL, BigQuery, PostgreSQL, Python, Excel / VBA, Microsoft Power Automate (BI Scheduled Refreshes), ETL Pipelines, Google Cloud Platform (GCP), Firebase
 
 ## Professional Experience
 
-### Founder & Full-Stack Cloud Engineer — checkprice.app
-*May 2023 – Present · Budapest, Hungary*
-
-- Architected and deployed an end-to-end price comparison and retail analytics platform, translating complex market requirements into scalable cloud services on Google Cloud Platform (GCP) and Firebase.
-- Designed comprehensive data pipelines and automated ETL workflows to ingest, normalize, and match multi-source product datasets, establishing entity matching algorithms and data governance rules.
-- Built interactive management dashboards and operational monitoring tools to track platform performance, latency metrics, and API availability across global retail endpoints.
-- Managed the end-to-end product lifecycle from strategic concept definition and architecture design to production release and continuous enhancement.
-
-### Metrics and Analytics Expert — UAVLAS
-*Mar 2021 – Present · Remote / Hybrid*
-
-- Design, develop, and maintain executive KPI dashboards and real-time operational monitoring systems tracking financial, technical, and process performance metrics.
-- Perform root cause analyses and trend modeling on large telemetry and operational datasets, translating quantitative findings into strategic recommendations for business leadership.
-- Standardized data modeling and reporting workflows across distributed teams, enhancing reporting velocity and cross-functional decision-making accuracy.
-
-### Solutions & Services Consultant — Independent Consulting
-*Sep 2018 – Present · Budapest & EMEA*
-
-- Advise enterprise clients and service providers on digital transformation, system performance optimization, business process automation, and solution architecture.
-- Conduct operational audits, technical feasibility studies, and business case evaluations for large-scale infrastructure upgrades and software platform modernizations.
-- Author technical proposals, statement-of-work (SOW) documents, and SLA governance models to ensure alignment between client business objectives and technical delivery commitments.
+### Principal Technology Consultant & Product Engineer — Independent Consulting & Product Engineering
+*Sep 2018 – Present · Budapest, Hungary / Remote (EMEA)*
+- **UAVLAS — External Analytics Advisory (2021–Present, Project-Based):** Built and maintained custom web and cloud telemetry KPI dashboards tracking financial, operational, and technical metrics to surface business trends for stakeholder decisions.
+- **checkprice.app — Founder & Full-Stack Cloud Engineer (2023–Present):** Architected and launched a live multi-platform retail price comparison MVP (Dart/Flutter, Firebase/Firestore, Node.js Cloud Functions on GCP) featuring automated web/API ETL pipelines, OpenStreetMap geo-indexing (Overpass QL, Nominatim, Geohash), and vector-embedding SKU deduplication.
+- **Multi-Agent AI Systems — Gravity Architecture Suite (2026–Present):** Engineered three modular AI-agent orchestration systems on Google Antigravity IDE (StocksGravity, WebsiteGravity, CareerGravity) incorporating rule-governed workflows, validation tooling, and structured audit gates.
+- **Telecom & Solutions Advisory (Project-Based):** Advised EMEA telecom vendors and operators on wireless network optimization, E2E performance tuning, network data mining, and modernization/swap architectures.
 
 ### Head of Network Optimization Direction — Nokia Russia
 *Jan 2018 – Aug 2018 · South Region, Russia*
-
-- Led regional technical service delivery teams across multiple cities, directing 25 engineers organized into specialized units for major carrier infrastructure rollouts and swap projects.
-- Partnered with client executive management and project governance stakeholders to align technical rollout milestones with commercial customer service KPIs and contractual commitments.
-- Optimized resource allocation, budget utilization, and escalation workflows across cross-functional project teams, ensuring zero disruption to live operations.
+- Directed regional network optimization delivery for VEON Phoenix LTE Rollout and RAN Swap programs across multiple cities, managing 25 engineers structured into local teams of 2–5 engineers.
+- Partnered with project management and customer service stakeholders to streamline rollout schedules and align customer service KPIs strictly with technical network performance metrics.
 
 ### Services Solution Manager — Nokia Russia
 *Jun 2016 – Jan 2018 · Moscow, Russia*
+- Closed **$15M+** in enterprise telecommunications services contracts during market contraction, covering national SDM rollout, MSS platform migration, and FIFA 2018 infrastructure support.
+- Designed, customized, and packaged the SpecOps performance management solution for FIFA 2018 World Cup venues, negotiating scope within operator budget constraints with high profitability and customer satisfaction.
+- Mapped operator business requirements to internal delivery capabilities and flexible delivery models, owning budgeting, pricing, cost calculation modeling, business case justification, and cross-business-line bid management.
 
-- Acted as the primary strategic interface and trusted advisor between enterprise carrier business leaders and internal technical delivery organizations.
-- Closed **$15M+** in enterprise services contracts by translating customer business requirements, operational pain points, and strategic priorities into tailored technical solutions and business cases.
-- Spearheaded the design, packaging, and commercial delivery of the high-availability SpecOps performance management solution for the FIFA 2018 World Cup venues, delivering flawless execution and high stakeholder satisfaction within strict budget parameters.
-- Conducted multi-year CAPEX/OPEX cost modeling, margin calculations, and pricing strategies for complex multi-vendor technology modernization projects.
-- Directed bid management, technical RFP/tender submissions, and contract negotiations, establishing enforceable SLA standards and supplier governance frameworks.
+### Team Lead for Telecom Networks Optimization Services — Nokia / NSN Russia
+*Aug 2010 – Jun 2016 · Moscow & Regions, Russia*
+- Led delivery teams of 6–10 engineers across national MTS Russia 3G rollout and multi-operator NPO programs, deploying 3,000+ Nokia Flexi BTS base stations across 8 regions with on-time customer acceptance.
+- Transformed project delivery by introducing Jira ticketing workflows, establishing delivery transparency, clear responsibility ownership, and reliable workload estimation.
+- Architected a proprietary Customer Experience Management (CEM) and geo-analytical system on Nokia Traffica (SQL, Excel/VBA, Power BI), reducing enterprise customer churn by **15%** and replicating the product across Russia, Ukraine, and Belarus.
+- Implemented Self-Organizing Network (SON) automation scripts in Python; honored by Nokia in 2012, 2014, and 2015 for analytical innovation and delivery excellence.
 
-### Team Lead for Optimization Services & Systems Architect — Nokia / NSN
-*Aug 2010 – Jun 2016 · Moscow & Regions*
-
-- Led engineering teams delivering end-to-end operational performance and modernization programs across nationwide enterprise infrastructure.
-- Transformed service delivery governance by introducing structured Jira ticketing workflows and SLA tracking matrices across distributed teams, drastically improving task transparency and capacity forecasting.
-- Architected and deployed an advanced Customer Experience Management (CEM) and geo-analytical data platform on Nokia Traffica, converting multi-terabyte signaling data streams into actionable executive intelligence (population flow, displacement matrices, quality indexing).
-- Achieved a **15% reduction in enterprise client churn** by implementing proactive service quality dashboards and VIP incident monitoring workflows; platform replicated across multiple international markets.
-- Automated system health and configuration reporting by developing custom scripts in Python, significantly reducing manual overhead and accelerating fault isolation.
-- Received Nokia Innovation and Project Delivery Excellence Awards (2012, 2014, 2015) for software platform innovation and service delivery leadership.
-
-### Radio Network Planning & Optimization Engineer — Ericsson Russia
-*Nov 2007 – Aug 2010 · Moscow & Regions*
-
-- Managed end-to-end technical delivery and quality assurance for multi-region network rollouts serving over 25 million people across 9 major metropolitan regions.
-- Coordinated cross-functional teams including customer business leads, internal engineering units, and third-party vendors to meet rigorous milestone schedules and quality acceptance criteria.
-- Achieved **99.5%+ operational KPI benchmarks** through systematic performance tuning and deep-dive telemetry analysis.
-
-### Deputy Head of Network Operations Department / Shift Technician — Belcel JV
-*Mar 2003 – Oct 2007 · Minsk, Belarus*
-
-- Directed 24/7 technical shift operations, network surveillance, and rapid incident response teams for nationwide wireless infrastructure.
-- Led technical design, inter-carrier negotiation, and deployment of a nationwide Wireless Local Loop (WLL) solution in partnership with the national fixed-line operator Beltelecom, expanding access across 50+ regional exchange points.
-- Promoted from Shift Technician to Deputy Head of Network Operations in recognition of operational excellence and team leadership.
-
----
+## Earlier Career Highlights
+- **Radio Network Planning & Optimization Engineer — Ericsson Russia** *(Nov 2007 – Aug 2010)*: Supported Russia's first 3G network launch across 9 regions (1,000+ base stations, 25M+ population), achieving 99.5%+ call completion rates via TEMS analysis.
+- **Deputy Head of Network Operations / Shift Technician — Belcel JV LTD** *(Mar 2003 – Oct 2007)*: Led shift operations (5+ technicians, 300+ CDMA2000 base stations, 95%+ population coverage) and engineered Beltelecom's national Wireless Local Loop rollout across 50+ PSTN anchor points.
 
 ## Education
+**M.S. in Computer Science, Systems and Networks Engineering** — Belarusian State University of Informatics and Radioelectronics (BSUIR), *1999 – 2004 (Graduated with Honors)*
 
-**Master of Science (M.S.) in Computer Science, Systems and Networks Engineering**  
-*Belarusian State University of Informatics and Radioelectronics (BSUIR)* · *Graduated with Honors*
-
----
-
-## Certifications & Continuous Development
-
+## Certifications
 - **Lean Six Sigma Purple Belt Certification** — Nokia Education Center
-- **Sales Staircase L3 Certification (Consultative Selling & Business Case Framing)** — Nokia Education Center
-- **NCSS 3G Technical Architecture Certification** — Nokia Education Center
-- **Huawei & Ericsson Technical Systems Trainings** — Huawei & Ericsson Education Centers
-
----
+- **Sales Staircase L3 Certification** — Nokia Education Center
+- **NCSS 3G RA PaO 2.2 Certification** — Nokia Education Center
 
 ## Languages
-
-- **English:** Full Professional Proficiency
-- **Hungarian:** Basic
-- **Russian / Belarusian:** Native
+English (Full Professional Proficiency) · Hungarian (Basic) · Russian (Native) · Belarusian (Native)
