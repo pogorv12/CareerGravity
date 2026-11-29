@@ -16,9 +16,7 @@ Distills `data/bio.json` (plus optional archetype-filtered `data/enrichments.jso
 - **Target Alignment:** Ask (or infer from request) which 1–2 `data/bio.json` `role_archetypes` lead the profile (primary + secondary bridge). Use `contact_routing_rules.default` and `work_authorization` for location/CTA.
 
 ## Hard Invariants
-- **Zero Fabrication & Domain Integrity:** Every skill, tool, platform, certification, award, project, title, date, and metric MUST come strictly from `data/bio.json` or verified enrichment `answer` text (`tags[]` are retrieval keys only). Keep domains distinct.
-- **Human Voice & Anti-AI-Tell Hygiene:** No cliché openers (*"Results-driven"*, *"Accomplished"*, *"Dynamic"*, *"Passionate professional"*, *"Proven track record"*) or LLM buzzwords (`delve`, `rigor`, `seamless`, `elevate`, `uniting`, `bridging`, `leverage`, `robust`, `actionable`, `rule-governed`). NEVER use em-dashes (`—`), en-dashes (`–`), semicolons (`;`), or curly quotes — use plain ASCII `-`, `'`, `"`, `|`, and short natural sentences. Lead with concrete scope, systems, and verified outcomes.
-- **Relative Repo Links Only:** NEVER put `/Users/...` or `file://` links inside generated Markdown files.
+- Follow `GEMINI.md` (**Zero Fabrication**, **Domain Integrity**, **Relative Repo Links Only**) and `.agents/rules/writing-voice.md` (**Human Voice & Anti-AI-Tell**). Every skill, tool, platform, certification, award, project, title, date, and metric MUST come strictly from `data/bio.json` or verified enrichment `answer` text (`tags[]` are retrieval keys only).
 
 ## Hard LinkedIn Character & Taxonomy Limits (Verify BEFORE Writing)
 | Field | Hard Limit | Optimization Rule |

@@ -67,6 +67,7 @@ CareerGravity ingests your career history into a persistent local knowledge base
 
 | Stage / Feature | 1-Line Trigger | Recommended Model | Output |
 |---|---|---|---|
+| **Stage 0 — Job Scout** | *"Check LinkedIn for jobs"* / *"Scout jobs [location]"* | **Tier 1 (Flash)** | Top 3 grounded picks vs Skip List (+ optional live comp & `data/scout_seen.json` dedup) |
 | **Stage 1 — Triage** | *"Triage [URL or JD text]"* | **Tier 1 (Flash)** | ≤15-line Go/Caution/Skip verdict (zero files written) |
 | **Stage 2 — Apply Pack** | *"Apply for [URL/JD]"* or *"Go — [archetype], answers: ..."* | **Tier 3 (Opus / Pro High)** or **Tier 2 (Sonnet / Pro)** | `tailored_cv.md`, `resume_1page.md`, `cover_letter.md`, `outreach_kit.md`, `match_report.json`, `README.md` + `tracker.csv` row |
 | **Stage 3 — QA & PDF** | *"Audit and export [folder]"* *(or auto-delegated)* | **Tier 1 (Fresh Flash)** | Deterministic lint + adversarial grounding fix + ATS PDFs (`1p` / `≤2p`) |
@@ -108,17 +109,24 @@ CareerGravity ingests your career history into a persistent local knowledge base
 
 ---
 
-## 🧩 Skill Architecture (`.agents/skills/` — 9 Modular Skills)
+## 🧩 Rules & Skill Architecture (`.agents/`)
 
-Only **4 lean skills** load during a daily Apply Fast Path (`pipeline` + `matching` in Stage 1; `writing_guidelines` + `folder_management` in Stage 2); auxiliary and QA skills load only when triggered.
+Cross-cutting invariants live in **Workspace Rules** (`GEMINI.md` + `.agents/rules/`), while stage procedures live in **9 modular skills** (`.agents/skills/`). Only **3 lean skills** load during a daily Apply Fast Path (`pipeline` + `matching` in Stage 1; `writing_guidelines` in Stage 2, paired with `.agents/rules/`).
 
+### Workspace Rules (`.agents/rules/`)
+| Rule | Trigger | Responsibility |
+|---|---|---|
+| `writing-voice.md` | `always_on` | Plain-spoken senior peer voice, anti-AI-tell punctuation/cliché bans & ATS-clean Markdown across all candidate copy |
+| `folder-and-tracker.md` | `model_decision` | Lifecycle layout (`applications/prepared/`, `submitted/`, `archive/`), `profiles/`, slug rules, `<35`-line `README.md`, 30-day auto-archive (`.agents/scripts/archive_stale.py`) & `data/tracker.csv` logging |
+
+### Modular Skills (`.agents/skills/`)
 | Skill | Responsibility & Deterministic Helpers |
 |---|---|
 | `pipeline` | 1-line triggers, Model Routing table, Ingest Mode, Apply Fast Path & stage routing |
+| `job_scout` | Stage 0 proactive LinkedIn job scouting (`browser`), blocker filtering, `scout_seen.json` dedup & Top 3 shortlisting |
 | `candidate_library` | `bio.json` & `enrichments.json` schemas, cross-platform CV extraction, union-merge & `scripts/library_cli.py` (`context`, `filter`, `extract`, `validate`) |
 | `matching` | URL Fetch Ladder, `JDData` extraction, skeptical scoring, Zero Fabrication, screen risk audit & Gate 1 Triage |
 | `writing_guidelines` | High-converting Stage 2 writing specs for CV, 1-page résumé, QTM cover letter & `outreach_kit.md` |
-| `folder_management` | Lifecycle layout (`applications/prepared/`, `submitted/`, `archive/`), `profiles/`, slug rules, `<35`-line `README.md` & `data/tracker.csv` auto-logging |
 | `submission_qa` | Stage 3 independent QA (`scripts/audit_submission.py`), fresh-context grounding check & ATS PDF export (`scripts/export_pdf.py`) |
 | `interview_prep` | Stage 4 on-demand live-sourced `compensation_benchmark.md` (`search_web`) & risk-targeted `interview_war_room.md` |
 | `conversion_retro` | Stage 5 funnel analytics (`scripts/tracker_stats.py`) & monthly conversion optimization retro |

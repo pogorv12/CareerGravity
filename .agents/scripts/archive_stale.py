@@ -7,7 +7,6 @@ import argparse
 import csv
 import re
 import shutil
-import sys
 from datetime import date, datetime
 from pathlib import Path
 
@@ -15,9 +14,9 @@ from pathlib import Path
 def resolve_root(override: str | None) -> Path:
     if override:
         return Path(override).resolve()
-    candidate = Path(__file__).resolve().parents[4]
-    if (candidate / "data").exists():
-        return candidate
+    for parent in Path(__file__).resolve().parents:
+        if (parent / "data").exists():
+            return parent
     return Path.cwd().resolve()
 
 

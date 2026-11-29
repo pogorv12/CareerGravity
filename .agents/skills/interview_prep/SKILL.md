@@ -35,7 +35,7 @@ Write when requested OR as part of full interview prep. **Never cite salary guid
 ---
 
 ## 3. Deliverable B — Interview War-Room (`<folder>/interview_war_room.md`)
-**Strict Zero Fabrication & Human Voice:** Every anecdote, tool, and metric MUST come verbatim from `data/bio.json` (respecting all `enrichment_notes` guardrails) and verified `data/enrichments.json` `answer` text. Write spoken pitches and scripts in natural human English (no em-dashes `—`, no semicolons `;`, no LLM buzzwords like `rigor`, `seamless`, `elevate`, `leverage`, or `robust`).
+**Strict Zero Fabrication & Human Voice:** Every anecdote, tool, and metric MUST come verbatim from `data/bio.json` (respecting all `enrichment_notes` guardrails) and verified `data/enrichments.json` `answer` text. Enforce `.agents/rules/writing-voice.md` in all spoken pitches and scripts.
 1. **60-Second "Tell Me About Yourself" Pitch (~130–150 words):** Tailored to this exact role & archetype — Current Value → Relevant Corporate Scale → Why This Role Now.
 2. **5 Tough Hiring-Manager Questions & Grounded STAR Frameworks:**
    - Directly target every `high`/`medium` item in `match_report.json`'s `recruiter_screen_risks` and `competence_gaps` (domain shift, post-2018 independent timeline, missing platform/cert, local language, overqualification/flight risk).

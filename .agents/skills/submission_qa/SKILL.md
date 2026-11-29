@@ -22,9 +22,9 @@ python3 .agents/skills/submission_qa/scripts/audit_submission.py <submission_fol
 ```
 Checks automatically (zero external dependencies):
 - Required files & hard caps: `tailored_cv.md` (≤920w), `resume_1page.md` (≤515w), `cover_letter.md` (≤315w), `outreach_kit.md` (≤480w, LinkedIn note <=200 chars [free-tier cap], HM DM ≤110w, follow-up ≤50w), `README.md` (<35 lines), `match_report.json` (≤5,120 bytes & valid JSON).
-- Banned AI cliché openers, LLM buzzword tells (`delve`, `rigor`, `seamless`, `elevate`, `uniting`, `bridging`, `leverage`, `robust`, `actionable`, `rule-governed`, etc.), defensive gap phrasing, and **LLM punctuation tells** (zero em-dashes `—` / en-dashes `–`, zero semicolons `;`, zero curly quotes `’`/`“`/`”` or middle dots `·` — plain ASCII `-`, `'`, `"`, `|` only).
+- Voice & Anti-AI-Tell gates from `.agents/rules/writing-voice.md` (banned cliché openers, LLM buzzwords, defensive phrasing, zero `—`/`–`/`;`/curly quotes/middle dots — plain ASCII only).
 - ATS traps (Markdown tables, inline backtick skill pills), relative-only repo links (no `file:///` or `/Users/...`), and strict reverse-chronological date ordering.
-- Unverified buzzword/framework watchlist (`ITIL`, `GDPR`, `OLA`, `Kanban`, `RACI`, `S&OP`, `Power Query`, `CAPEX`, `OPEX`, `multi-terabyte`, `ServiceNow`, `ISO`, etc.) checked dynamically against `bio.json` + `enrichments.json` `answer` text, plus known `enrichment_notes` attribution traps.
+- Dynamic unverified-framework watchlist (checked against `bio.json` + `enrichments.json` `answer` text) and `enrichment_notes` attribution traps defined in `audit_submission.py`.
 
 ---
 
