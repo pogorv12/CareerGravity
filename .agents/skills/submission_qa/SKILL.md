@@ -21,7 +21,7 @@ Run via `run_command`:
 python3 .agents/skills/submission_qa/scripts/audit_submission.py <submission_folder>
 ```
 Checks automatically (zero external dependencies):
-- Required files & hard caps: `tailored_cv.md` (≤920w), `resume_1page.md` (≤515w), `cover_letter.md` (≤315w), `outreach_kit.md` (≤480w, LinkedIn note ≤280 chars, HM DM ≤110w, follow-up ≤50w), `README.md` (<35 lines), `match_report.json` (≤5,120 bytes & valid JSON).
+- Required files & hard caps: `tailored_cv.md` (≤920w), `resume_1page.md` (≤515w), `cover_letter.md` (≤315w), `outreach_kit.md` (≤480w, LinkedIn note <=200 chars [free-tier cap], HM DM ≤110w, follow-up ≤50w), `README.md` (<35 lines), `match_report.json` (≤5,120 bytes & valid JSON).
 - Banned AI cliché openers, LLM buzzword tells (`delve`, `rigor`, `seamless`, `elevate`, `uniting`, `bridging`, `leverage`, `robust`, `actionable`, `rule-governed`, etc.), defensive gap phrasing, and **LLM punctuation tells** (zero em-dashes `—` / en-dashes `–`, zero semicolons `;`, zero curly quotes `’`/`“`/`”` or middle dots `·` — plain ASCII `-`, `'`, `"`, `|` only).
 - ATS traps (Markdown tables, inline backtick skill pills), relative-only repo links (no `file:///` or `/Users/...`), and strict reverse-chronological date ordering.
 - Unverified buzzword/framework watchlist (`ITIL`, `GDPR`, `OLA`, `Kanban`, `RACI`, `S&OP`, `Power Query`, `CAPEX`, `OPEX`, `multi-terabyte`, `ServiceNow`, `ISO`, etc.) checked dynamically against `bio.json` + `enrichments.json` `answer` text, plus known `enrichment_notes` attribution traps.
@@ -29,7 +29,7 @@ Checks automatically (zero external dependencies):
 ---
 
 ## Step 2 — Independent Adversarial Grounding Check (Fresh Context)
-Read `data/bio.json` (or `data_example/bio.json` when auditing `data_example/`), matched `enrichments.json` `answer` text, and the 4 candidate documents (`tailored_cv.md`, `resume_1page.md`, `cover_letter.md`, `outreach_kit.md`). Audit EVERY:
+Read `data/bio.json`, matched `enrichments.json` `answer` text, and the 4 candidate documents (`tailored_cv.md`, `resume_1page.md`, `cover_letter.md`, `outreach_kit.md`). Audit EVERY:
 1. **Proper noun, tool, platform & acronym** — confirm explicit presence in `bio.json` or enrichment `answer` text (never `tags[]`).
 2. **Tool-to-role attribution & `enrichment_notes` guardrails** — confirm tools/metrics are attached to the **exact** verified role/project (e.g., never attach `Power BI`/`Tableau` to `UAVLAS`, never claim unmeasured latency/uptime on `checkprice.app`, never claim YC funding for `Oqupied`).
 3. **Domain boundaries, job titles, dates & numeric metrics** — confirm verbatim accuracy (no rounding up, no Telecom disguised as Enterprise GBS IT, no solo project disguised as corporate enterprise team).

@@ -47,16 +47,16 @@ Runs inside Antigravity IDE — zero external setup, no `pip install`. Enforces 
    - **`Go`:** Proceed to Stage 2.
 
 ### Stage 2 — Gap Q&A, High-Conversion Drafting & Batched Packaging
-1. If resuming in a new chat after Stage 1 (e.g., *"Go — [archetype], answers: ..."*), run `library_cli.py context --mode apply --archetype <id> --tags "<jd_terms>"` + parallel `read_file` of `.agents/skills/writing_guidelines/SKILL.md` and `.agents/skills/folder_management/SKILL.md`.
+1. If resuming in a new chat after Stage 1 (e.g., *"Go — [archetype], answers: ..."*), run `library_cli.py context --mode apply --archetype <id> --tags "<jd_terms>"` + parallel `read_file` of `.agents/skills/writing_guidelines/SKILL.md` and `.agents/skills/folder_management/SKILL.md`. In background, run `python3 .agents/skills/folder_management/scripts/archive_stale.py --quiet` to auto-archive any prepared packs older than 30 days.
 2. Ask only the capped (3–5) new high-impact `gap_questions` (if not already answered in the prompt; max 2 brief follow-ups for vague answers). Append non-empty answers via targeted `edit_file` to `data/enrichments.json` (with `tags[]` & `archetypes[]` — **never rewrite `data/bio.json`**).
 3. Draft all 4 grounded lead-gen documents per `writing-guidelines` (`tailored_cv.md`, `resume_1page.md`, `cover_letter.md`, `outreach_kit.md`) using `data/bio.json` + matched enrichments + `MatchReport`.
-4. **Batched Parallel Packaging (one turn):** Create `data/submissions/<company>_<role>_<YYYYMMDD>/` per `folder-management` and write in parallel:
+4. **Batched Parallel Packaging (one turn):** Run `python3 .agents/skills/folder_management/scripts/archive_stale.py --quiet`, create `applications/prepared/<company>_<role>_<YYYYMMDD>/` per `folder-management` and write in parallel:
    `tailored_cv.md`, `resume_1page.md`, `cover_letter.md`, `outreach_kit.md`, `match_report.json` (≤5 KB), `jd_source.md`, `README.md` (<35 lines, relative links only), and `session.json` *(if Q&A occurred)*. In the same turn, append one row to `data/tracker.csv`.
 
 ### Stage 3 — Independent QA Audit & ATS PDF Export (`submission-qa`)
 Immediately after Stage 2 (or on user trigger *"Audit and export [folder]"*):
-- **Preferred (zero author bias + low cost):** Invoke a fresh subagent (`invoke_subagent`, `TypeName: "self"`, `Model: "flash"`, Role: `"Submission QA Auditor"`) instructed to read `.agents/skills/submission_qa/SKILL.md` and run the deterministic audit (`audit_submission.py`), adversarial grounding check against `data/bio.json` & `data/enrichments.json`, inline fixes, and ATS PDF export (`export_pdf.py`) on `data/submissions/<folder>/`.
-- Print final status: `✅ Submission saved & QA verified: data/submissions/<folder>/` | `📊 Tracker updated` | offer `Interview prep [folder]` once a recruiter screen is booked.
+- **Preferred (zero author bias + low cost):** Invoke a fresh subagent (`invoke_subagent`, `TypeName: "self"`, `Model: "flash"`, Role: `"Submission QA Auditor"`) instructed to read `.agents/skills/submission_qa/SKILL.md` and run the deterministic audit (`audit_submission.py`), adversarial grounding check against `data/bio.json` & `data/enrichments.json`, inline fixes, and ATS PDF export (`export_pdf.py`) on `applications/prepared/<folder>/` (or `applications/submitted/<folder>/`).
+- Print final status: `✅ Application packaged & QA verified: applications/prepared/<folder>/` | `📊 Tracker updated` | (move to `applications/submitted/<folder>/` once submitted; offer `Interview prep [folder]` once a recruiter screen is booked).
 
 ---
 

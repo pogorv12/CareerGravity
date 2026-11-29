@@ -64,7 +64,7 @@ Enforce identical Zero Fabrication, Domain Integrity, and Anti-AI-Tell rules (ze
 1. **Direct Recruiter Email:** Personalize from `JDData.recruiter_contact` if present (else `[Recruiter Name]`). Include:
    - `**Subject:** {Job Title} - {Full Name} ({1 sharpest verified proof})`
    - **<=90-word body** (role fit, local/work-auth readiness, 15-min call invite) + **2 verified metric proof bullets**.
-2. **LinkedIn Connection Note (<=280 chars):** Human, role-specific, non-salesy; include exact verified count `*(N / 280 chars)*` below.
+2. **LinkedIn Connection Note (<=200 chars - LinkedIn free-tier hard cap):** Human, role-specific, non-salesy (target 160-190 chars so real recipient names fit under 200 without truncation); include exact verified count `*(N / 200 chars)*` below.
 3. **Hiring Manager Direct Message (<=110 words):** **1 core JD business priority** + **1 verified outcome/metric** + low-pressure reply prompt.
 4. **ATS Portal Knockout Answers (4 crisp lines):**
    - **Work Authorization:** Exact `data/bio.json` regional status.

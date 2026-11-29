@@ -20,7 +20,7 @@ def resolve_root(override: str | None) -> Path:
     if override:
         return Path(override).resolve()
     candidate = Path(__file__).resolve().parents[4]
-    if (candidate / "data_example").exists() or (candidate / "data").exists():
+    if (candidate / "data").exists():
         return candidate
     return Path.cwd().resolve()
 

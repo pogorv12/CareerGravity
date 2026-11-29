@@ -18,7 +18,7 @@ Skill-driven job application system inside Antigravity IDE (zero external setup,
 - **Domain Integrity:** Never mix distinct domains (Telecom NPO vs Enterprise IT/GBS, Analytics/BI vs Data Engineering/MDM, Solo Startup vs Corporate ERP/ITSM).
 - **Bio Sync & Union Merge:** Never overwrite `data/bio.json` from scratch. Append new Q&A answers via targeted `edit_file` to `data/enrichments.json` (never rewriting `data/bio.json`). Sync factual CV/submission profile edits immediately to `data/bio.json` and refresh `updated_at`, unless user says `"only update this file"`, `"don't update the library"`, or `"submission only"`.
 - **No Live Source-CV Scan on Apply:** Never scan `data/source_cvs/` during normal applications.
-- **Example Data Privacy & Sync:** Keep `data_example/` synced with schema/template changes. NEVER put real contact data in `data_example/` (placeholders only: `@example.com`, `+36 20 123 4567`). Never log API keys or commit `.env`.
+- **Privacy & Security:** Never log API keys or commit `.env`. Never commit real contact data or secrets to public repositories.
 - **Relative Repo Links Only:** Never write absolute `/Users/...` or `file://` paths inside committed repository or submission Markdown files (`file://` links are for chat replies only).
 - **Skill & Rule Hygiene:** Keep `GEMINI.md` concise (~35–45 lines), enforce single-home deduplication, and use current tool names (`read_file`, `write_file`, `edit_file`, `run_command`, `browser`, `search_web`, `invoke_subagent`).
 
@@ -29,7 +29,7 @@ Skill-driven job application system inside Antigravity IDE (zero external setup,
 | `candidate_library` | `data/bio.json` & `data/enrichments.json` schemas, archetypes, cross-platform CV extraction (`library_cli.py`), selective context & sync |
 | `matching` | URL Fetch Ladder, `JDData` extraction, skeptical scoring, Zero Fabrication, screen risks, Gate 1 Triage & slim ≤5 KB `match_report.json` |
 | `writing_guidelines` | Grounded high-converting Stage 2 specs for `tailored_cv.md`, `resume_1page.md`, `cover_letter.md` & `outreach_kit.md` |
-| `folder_management` | Submission layout, slug rules, `<35`-line `README.md` & `data/tracker.csv` auto-logging |
+| `folder_management` | Lifecycle layout (prepared/submitted/archive + 30d auto-archive), `profiles/`, slug rules, `<35`-line `README.md` & `data/tracker.csv` auto-logging |
 | `submission_qa` | Stage 3 deterministic linter (`audit_submission.py`), fresh-context grounding check & local ATS PDF export (`export_pdf.py`) |
 | `interview_prep` | Stage 4 on-demand live-sourced `compensation_benchmark.md` (`search_web`) & risk-targeted `interview_war_room.md` |
 | `conversion_retro` | Stage 5 conversion analytics (`tracker_stats.py`) & monthly funnel optimization retro |

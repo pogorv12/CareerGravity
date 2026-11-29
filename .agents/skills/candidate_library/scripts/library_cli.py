@@ -19,7 +19,7 @@ def resolve_root(override: str | None) -> Path:
     if override:
         return Path(override).resolve()
     candidate = Path(__file__).resolve().parents[4]
-    if (candidate / "data_example").exists() or (candidate / "data").exists():
+    if (candidate / "data").exists():
         return candidate
     return Path.cwd().resolve()
 
@@ -329,56 +329,6 @@ def validate_pair(label: str, bio_path: Path, enr_path: Path) -> list[str]:
     return errors
 
 
-def check_example_privacy_and_links(root: Path) -> list[str]:
-    errors: list[str] = []
-    example_dir = root / "data_example"
-    example_bio_path = example_dir / "bio.json"
-    if example_bio_path.exists():
-        ex_bio = json.loads(example_bio_path.read_text(encoding="utf-8"))
-        email = str(ex_bio.get("email") or "")
-        if email and not email.lower().endswith("@example.com"):
-            errors.append(f"[privacy] data_example/bio.json email must use @example.com placeholder (got '{email}')")
-
-    # Dynamically extract real contact tokens from local gitignored data/bio.json
-    sensitive: set[str] = set()
-    real_bio_path = root / "data" / "bio.json"
-    if real_bio_path.exists():
-        real_bio = json.loads(real_bio_path.read_text(encoding="utf-8"))
-        email = str(real_bio.get("email") or "").strip()
-        if email and not email.lower().endswith("@example.com"):
-            sensitive.add(email.lower())
-        linkedin = str(real_bio.get("linkedin") or "").strip().rstrip("/")
-        if linkedin and "example" not in linkedin.lower():
-            sensitive.add(linkedin.lower())
-            slug = linkedin.rsplit("/", 1)[-1].strip().lower()
-            if len(slug) >= 4:
-                sensitive.add(f"/in/{slug}")
-        for rule in (real_bio.get("contact_routing_rules") or {}).values():
-            phone = str((rule or {}).get("phone") or "").strip()
-            if phone:
-                sensitive.add(phone.lower())
-                digits = re.sub(r"\D", "", phone)
-                if len(digits) >= 7:
-                    sensitive.add(digits[-7:])
-
-    if example_dir.exists():
-        for path in example_dir.rglob("*"):
-            if path.is_file() and path.suffix in {".json", ".md", ".txt", ".csv"}:
-                text = path.read_text(encoding="utf-8", errors="ignore")
-                lower = text.lower()
-                if "file:///" in lower or re.search(r"/users/[^/\s]+/", lower):
-                    errors.append(f"[links] Absolute local path leaked in {path.relative_to(root)}")
-                digits_only = re.sub(r"\D", "", text)
-                for token in sensitive:
-                    if token.isdigit():
-                        if token in digits_only:
-                            errors.append(f"[privacy] Real phone digits leaked in {path.relative_to(root)}")
-                    elif token in lower:
-                        errors.append(f"[privacy] Real contact token leaked in {path.relative_to(root)}")
-
-    return errors
-
-
 def cmd_validate(args: argparse.Namespace) -> int:
     root = resolve_root(args.root)
     errors: list[str] = []
@@ -388,18 +338,13 @@ def cmd_validate(args: argparse.Namespace) -> int:
         checked.append("data")
         errors.extend(validate_pair("data", root / "data" / "bio.json", root / "data" / "enrichments.json"))
 
-    if (root / "data_example" / "bio.json").exists():
-        checked.append("data_example")
-        errors.extend(validate_pair("data_example", root / "data_example" / "bio.json", root / "data_example" / "enrichments.json"))
-        errors.extend(check_example_privacy_and_links(root))
-
     if errors:
         print("VALIDATION FAILED:", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"OK: validated {', '.join(checked)} (schema, archetypes, deduplication, privacy, relative links)")
+    print(f"OK: validated {', '.join(checked)} (schema, archetypes, deduplication)")
     return 0
 
 
@@ -426,7 +371,7 @@ def main() -> int:
     p_ext.add_argument("path", help="Path to source CV file")
     p_ext.set_defaults(func=cmd_extract)
 
-    p_val = sub.add_parser("validate", help="Validate data/ and data_example/ schemas, deduplication, and privacy")
+    p_val = sub.add_parser("validate", help="Validate data/ schemas and deduplication")
     p_val.set_defaults(func=cmd_validate)
 
     args = parser.parse_args()

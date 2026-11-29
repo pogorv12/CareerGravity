@@ -76,37 +76,35 @@ CareerGravity ingests your career history into a persistent local knowledge base
 
 ---
 
-## 📂 Submission Package Structure
+## 📂 Application & Profile Structure
 
 ```text
-data/
-├── bio.json                 ← Core career profile, role_archetypes & contact routing
-├── enrichments.json         ← Tagged Q&A enrichments (selectively loaded by tags/archetype)
-├── tracker.csv              ← Application conversion tracker (auto-appended on packaging)
-├── source_cvs/              ← Source CVs for Ingest Mode (.md, .txt, .pdf, .doc, .docx)
-└── submissions/             ← Generated application packages
-    └── <company>_<role>_YYYYMMDD/
-        ├── README.md                 ← Compact executive summary & checklist (<35 lines)
-        ├── tailored_cv.md            ← High-converting tailored CV (≤2 pages, 750–900 words)
-        ├── resume_1page.md           ← One-page executive résumé (≤500 words, single-column ATS)
-        ├── cover_letter.md           ← QTM-aligned cover letter (220–300 words, 4-part structure)
-        ├── outreach_kit.md           ← Recruiter email, LinkedIn note, HM DM, ATS Q&A & 7-day nudge
-        ├── match_report.json         ← Compact skeptical match report & screen risks (≤5 KB)
-        ├── jd_source.md              ← Raw job description text
-        ├── session.json              ← Recorded Gate 1 Q&A answers (when applicable)
-        ├── <Name>_<Position>_CV.pdf           ← Stage 3 upload-ready ATS PDF (≤2 pages, via submission_qa)
-        ├── <Name>_<Position>_Resume.pdf       ← Stage 3 upload-ready ATS PDF (exact 1 page, via submission_qa)
-        ├── <Name>_<Position>_Cover_Letter.pdf ← Stage 3 upload-ready ATS PDF (exact 1 page, via submission_qa)
-        ├── compensation_benchmark.md ← Stage 4 on-demand live-sourced salary & OTE brief
-        └── interview_war_room.md     ← Stage 4 on-demand STAR prep, 60s pitch & HM questions
+├── applications/
+│   ├── prepared/             ← Stage 2 ready-to-review packages (inbox)
+│   ├── submitted/            ← Active in pipeline (applied, interview prep, QA PDFs)
+│   └── archive/              ← Concluded applications (closed, rejected, ghosted, offers)
+│       └── <company>_<role>_YYYYMMDD/
+│           ├── README.md                 ← Compact executive summary & checklist (<35 lines)
+│           ├── tailored_cv.md            ← High-converting tailored CV (≤2 pages, 750–900 words)
+│           ├── resume_1page.md           ← One-page executive résumé (≤500 words, single-column ATS)
+│           ├── cover_letter.md           ← QTM-aligned cover letter (220–300 words, 4-part structure)
+│           ├── outreach_kit.md           ← Recruiter email, LinkedIn note, HM DM, ATS Q&A & 7-day nudge
+│           ├── match_report.json         ← Compact skeptical match report & screen risks (≤5 KB)
+│           ├── jd_source.md              ← Raw job description text
+│           ├── session.json              ← Recorded Gate 1 Q&A answers (when applicable)
+│           ├── <Name>_<Position>_CV.pdf           ← Stage 3 upload-ready ATS PDF (≤2 pages, via submission_qa)
+│           ├── <Name>_<Position>_Resume.pdf       ← Stage 3 upload-ready ATS PDF (exact 1 page, via submission_qa)
+│           ├── <Name>_<Position>_Cover_Letter.pdf ← Stage 3 upload-ready ATS PDF (exact 1 page, via submission_qa)
+│           ├── compensation_benchmark.md ← Stage 4 on-demand live-sourced salary & OTE brief
+│           └── interview_war_room.md     ← Stage 4 on-demand STAR prep, 60s pitch & HM questions
+├── profiles/                 ← Inbound branding kits (LinkedIn profiles, headlines, about sections)
+│   └── linkedin_profile_YYYYMMDD/
+└── data/
+    ├── bio.json              ← Core career profile, role_archetypes & contact routing
+    ├── enrichments.json      ← Tagged Q&A enrichments (selectively loaded by tags/archetype)
+    ├── tracker.csv           ← Application conversion tracker (auto-appended on packaging)
+    └── source_cvs/           ← Source CVs for Ingest Mode (.md, .txt, .pdf, .doc, .docx)
 ```
-
-Explore a clean, privacy-verified example in [`data_example/`](data_example/):
-- [`data_example/bio.json`](data_example/bio.json) — Consolidated career profile, 4 role archetypes & regional contact routing.
-- [`data_example/enrichments.json`](data_example/enrichments.json) — Tagged Q&A enrichments.
-- [`data_example/tracker.csv`](data_example/tracker.csv) — Sample application conversion tracker.
-- [`data_example/source_cvs/sample_cv.md`](data_example/source_cvs/sample_cv.md) — Sample input CV.
-- [`data_example/submissions/mol_group_it_business_partner_circular_economy_20260901/`](data_example/submissions/mol_group_it_business_partner_circular_economy_20260901/) — Audited example submission package.
 
 ---
 
@@ -120,7 +118,7 @@ Only **4 lean skills** load during a daily Apply Fast Path (`pipeline` + `matchi
 | `candidate_library` | `bio.json` & `enrichments.json` schemas, cross-platform CV extraction, union-merge & `scripts/library_cli.py` (`context`, `filter`, `extract`, `validate`) |
 | `matching` | URL Fetch Ladder, `JDData` extraction, skeptical scoring, Zero Fabrication, screen risk audit & Gate 1 Triage |
 | `writing_guidelines` | High-converting Stage 2 writing specs for CV, 1-page résumé, QTM cover letter & `outreach_kit.md` |
-| `folder_management` | Submission layout, slug rules, `<35`-line `README.md` & `data/tracker.csv` auto-logging |
+| `folder_management` | Lifecycle layout (`applications/prepared/`, `submitted/`, `archive/`), `profiles/`, slug rules, `<35`-line `README.md` & `data/tracker.csv` auto-logging |
 | `submission_qa` | Stage 3 independent QA (`scripts/audit_submission.py`), fresh-context grounding check & ATS PDF export (`scripts/export_pdf.py`) |
 | `interview_prep` | Stage 4 on-demand live-sourced `compensation_benchmark.md` (`search_web`) & risk-targeted `interview_war_room.md` |
 | `conversion_retro` | Stage 5 funnel analytics (`scripts/tracker_stats.py`) & monthly conversion optimization retro |

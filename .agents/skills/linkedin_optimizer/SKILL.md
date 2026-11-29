@@ -29,7 +29,7 @@ Distills `data/bio.json` (plus optional archetype-filtered `data/enrichments.jso
 | **Position Description** | **≤2,000 chars** | 1-line scope + 3–5 **Action + Scope + Verified Tool + Outcome** bullets + `Skills:` line (5–10 verified role skills; up to 5 linked per role in LinkedIn UI). |
 | **Skills Matrix** | **≤50 skills** | **Top 5 Featured Skills** pinned for intro card + categorized 50-skill SEO matrix weighted to primary archetype(s). |
 
-## Output Package (`data/submissions/linkedin_profile_YYYYMMDD/`)
+## Output Package (`profiles/linkedin_profile_YYYYMMDD/`)
 Append `_v2` on same-day reruns. Write all **5 files in parallel `write_file` calls in one turn** after passing the verification gate:
 
 1. **`README.md` (<40 lines, relative links only):** Target archetype(s), package file index, 6-step LinkedIn UI implementation checklist (Headline/Location, About, Featured, Experience + skill tags, Top 5/50 Skills, Credentials), and Character Limits Cheat Sheet.
@@ -59,4 +59,4 @@ Before writing files, verify programmatically (via quick Python stdlib count if 
 1. Every Headline ≤220 chars, every About ≤2,600 chars, every Role Title ≤100 chars, every Role Description ≤2,000 chars, total Skills ≤50.
 2. Zero fabricated skills/tools/standards/metrics/certs; strict reverse chronology; zero banned clichés; relative links only in `README.md`.
 
-Print: `✅ LinkedIn package saved to data/submissions/linkedin_profile_YYYYMMDD/ (Headlines ≤220c, About ≤2600c, Roles ≤2000c, Skills ≤50)`.
+Print: `✅ LinkedIn package saved to profiles/linkedin_profile_YYYYMMDD/ (Headlines ≤220c, About ≤2600c, Roles ≤2000c, Skills ≤50)`.

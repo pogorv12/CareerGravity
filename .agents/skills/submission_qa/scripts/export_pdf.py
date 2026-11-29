@@ -489,8 +489,7 @@ def detect_candidate_and_role(md_path: Path) -> tuple[str, str]:
     # 3. Fallback candidate name from bio.json if still missing (e.g. standalone cover_letter.md)
     if not candidate_name:
         root = Path(__file__).resolve().parents[4]
-        is_example = "data_example" in folder.parts
-        bio_path = root / ("data_example" if is_example else "data") / "bio.json"
+        bio_path = root / "data" / "bio.json"
         if bio_path.exists():
             try:
                 candidate_name = str(json.loads(bio_path.read_text(encoding="utf-8")).get("name") or "").strip()

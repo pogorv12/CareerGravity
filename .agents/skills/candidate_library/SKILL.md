@@ -19,7 +19,7 @@ The Candidate Knowledge Base is split into two files (single source of truth):
 - **Lean Apply/Triage Context (Preferred):** `python3 .agents/skills/candidate_library/scripts/library_cli.py context --mode <triage|apply> --archetype <id> --tags "<kw1,kw2,...>"` — loads only the 1 selected archetype + JD-matched enrichments + `all_enrichment_topics` (omits `source_cvs` & unused archetypes).
 - **Enrichment Filter Only:** `python3 .agents/skills/candidate_library/scripts/library_cli.py filter --archetype <id> --tags "<kw1,kw2,...>"`
 - **Cross-Platform CV Extract (Ingest Mode):** `python3 .agents/skills/candidate_library/scripts/library_cli.py extract "<path>"` — extracts `.docx` (stdlib XML + `textutil` fallback), `.doc`/`.rtf` (`textutil`/`catdoc`/`antiword`/`soffice`), `.md`/`.txt`. For `.pdf`, use `read_file` directly (native PDF/OCR).
-- **Validate After Edits (Mandatory):** `python3 .agents/skills/candidate_library/scripts/library_cli.py validate` — verifies schemas, archetype grounding, deduplication, `data_example/` PII privacy, and relative-only links.
+- **Validate After Edits (Mandatory):** `python3 .agents/skills/candidate_library/scripts/library_cli.py validate` — verifies schemas, archetype grounding, deduplication, and relative-only links.
 
 ## Schema — `data/bio.json`
 If missing, initialize empty lists/objects, `contact_routing_rules.default`, and ISO-8601 timestamps. Do NOT store `enrichments` in `data/bio.json`.

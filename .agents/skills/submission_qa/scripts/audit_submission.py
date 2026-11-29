@@ -128,7 +128,7 @@ def resolve_root(override: str | None) -> Path:
     if override:
         return Path(override).resolve()
     candidate = Path(__file__).resolve().parents[4]
-    if (candidate / "data_example").exists() or (candidate / "data").exists():
+    if (candidate / "data").exists():
         return candidate
     return Path.cwd().resolve()
 
@@ -226,21 +226,33 @@ def check_reverse_chronology(text: str) -> list[str]:
 
 def check_outreach_caps(text: str) -> list[str]:
     issues: list[str] = []
-    # LinkedIn connection note <= 280 chars
+    # LinkedIn connection note <= 200 chars (LinkedIn free-tier hard cap)
     m_li = re.search(
         r"^##\s*2\..*LinkedIn.*$\n([\s\S]*?)(?=^##\s|\Z)",
         text,
         re.MULTILINE | re.IGNORECASE,
     )
     if m_li:
-        lines = [
-            ln.strip()
-            for ln in m_li.group(1).strip().splitlines()
-            if ln.strip() and not re.match(r"^\*\(\d+\s*/\s*280.*\)\*$", ln.strip())
-        ]
+        raw_lines = [ln.strip() for ln in m_li.group(1).strip().splitlines() if ln.strip()]
+        lines: list[str] = []
+        annotated_len: int | None = None
+        for ln in raw_lines:
+            m_ann = re.match(r"^\*\((\d+)\s*/\s*(\d+)\s*chars?\)\*$", ln, re.IGNORECASE)
+            if m_ann:
+                annotated_len = int(m_ann.group(1))
+                if int(m_ann.group(2)) > 200:
+                    issues.append(
+                        f"outreach_kit.md LinkedIn note cap label says '/ {m_ann.group(2)}' (must be '/ 200')"
+                    )
+            else:
+                lines.append(ln)
         note = " ".join(lines)
-        if len(note) > 280:
-            issues.append(f"outreach_kit.md LinkedIn note exceeds 280 chars ({len(note)} chars)")
+        if len(note) > 200:
+            issues.append(f"outreach_kit.md LinkedIn note exceeds 200 chars ({len(note)} chars)")
+        if annotated_len is not None and annotated_len != len(note):
+            issues.append(
+                f"outreach_kit.md LinkedIn note char count label ({annotated_len}) != actual ({len(note)})"
+            )
 
     # Hiring manager DM <= 115 words (5w buffer over 110w target)
     m_hm = re.search(
@@ -379,8 +391,8 @@ def audit_folder(folder: Path, bio_path: Path, enr_path: Path | None) -> dict[st
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="CareerGravity deterministic submission QA & grounding linter")
-    parser.add_argument("folder", help="Path to submission folder (e.g. data/submissions/<slug>)")
-    parser.add_argument("--bio", default="", help="Override bio.json path (auto-detects data_example vs data)")
+    parser.add_argument("folder", help="Path to application folder (e.g. applications/prepared/<slug> or applications/submitted/<slug>)")
+    parser.add_argument("--bio", default="", help="Override bio.json path (default: data/bio.json)")
     parser.add_argument("--enrichments", default="", help="Override enrichments.json path")
     parser.add_argument("--root", default=None, help="Override repository root directory")
     args = parser.parse_args()
@@ -391,9 +403,7 @@ def main() -> int:
         print(f"ERROR: Submission folder not found: {folder}", file=sys.stderr)
         return 1
 
-    # Auto-detect whether auditing data_example/ or data/
-    is_example = "data_example" in folder.parts
-    base_dir = root / ("data_example" if is_example else "data")
+    base_dir = root / "data"
     bio_path = Path(args.bio).resolve() if args.bio else base_dir / "bio.json"
     enr_path = Path(args.enrichments).resolve() if args.enrichments else base_dir / "enrichments.json"
 

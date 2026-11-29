@@ -13,14 +13,27 @@ build/
 .pytest_cache/
 .mypy_cache/
 
-# Keep source CV and data/submissions folders tracked but not their generated/user contents
+# Keep source CV and folder structures tracked but not their generated/user contents
 data/*
 !data/.gitkeep
 !data/source_cvs/
 data/source_cvs/*
 !data/source_cvs/.gitkeep
-!data/submissions/
-data/submissions/*
-!data/submissions/.gitkeep
+
+# User applications and profiles (structure tracked via .gitkeep, personal contents ignored)
+applications/*
+!applications/.gitkeep
+!applications/prepared/
+applications/prepared/*
+!applications/prepared/.gitkeep
+!applications/submitted/
+applications/submitted/*
+!applications/submitted/.gitkeep
+!applications/archive/
+applications/archive/*
+!applications/archive/.gitkeep
+
+profiles/*
+!profiles/.gitkeep
 
 

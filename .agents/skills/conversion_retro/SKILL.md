@@ -26,14 +26,14 @@ Inspect exact counts, `reply_rate_pct`, `interview_rate_pct`, and `avg_reply_day
 **Data Hygiene Check:** If `rows_missing_archetype > 0` or rows are stuck in `packaged`, surface them first and ask the user to update real statuses/archetypes in `data/tracker.csv` before drawing strong conclusions.
 
 ## 2. Qualitative Pattern Diagnosis
-Read `match_report.json` + `tailored_cv.md` headers/summaries + `outreach_kit.md` from up to **10 recent applied submissions** (prioritizing contrasting pairs: interviews/replies vs ghosted/rejected). Compare:
+Read `match_report.json` + `tailored_cv.md` headers/summaries + `outreach_kit.md` from up to **10 recent applied submissions** in `applications/submitted/` (prioritizing contrasting pairs: interviews/replies vs ghosted/rejected). Compare:
 - Which `role_archetype` headline + lead recent role generates screens?
 - Does `outreach_sent != no` outperform passive portal uploads?
 - Are specific `recruiter_screen_risks` (e.g., `domain_shift`, `recency_timeline`, `language_location_visa`) consistently stalling callbacks?
 - Are `Stretch (<65)` applications consuming effort without replies?
 
 ## 3. Actionable Output (Keep Crisp — Max 3 Concrete Edits)
-Output a concise executive retro report directly in chat (or save to `data/submissions/retro_YYYYMMDD.md` if requested):
+Output a concise executive retro report directly in chat (or save to `applications/archive/retro_YYYYMMDD.md` if requested):
 1. **Conversion Funnel Table** (exact numbers from `tracker_stats.py`).
 2. **Top 3 Bottlenecks Diagnosed** (evidence-backed from real folders).
 3. **3 Concrete Proposed Changes** (ask user confirmation before editing):
